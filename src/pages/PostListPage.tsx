@@ -403,14 +403,13 @@ const PostListPage = () => {
                                 </div>
                               )}
                               
-                              <CardDescription 
-                                className="line-clamp-2"
-                                dangerouslySetInnerHTML={{ 
-                                  __html: post.content.length > 100 
-                                  ? `${post.content.substring(0, 100)}...` 
-                                  : post.content 
-                                }}
-                              />
+                              <CardDescription className="line-clamp-2">
+                                {/* 목록 미리보기는 HTML을 그리지 않고 글자만 (태그 중간에서 잘려 깨지는 것·스크립트 실행 방지) */}
+                                {(() => {
+                                  const text = new DOMParser().parseFromString(post.content, 'text/html').body.textContent ?? '';
+                                  return text.length > 100 ? `${text.substring(0, 100)}...` : text;
+                                })()}
+                              </CardDescription>
                             </div>
                             
                             {post.attachments && post.attachments.length > 0 && 

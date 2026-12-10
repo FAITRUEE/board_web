@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import DOMPurify from 'dompurify';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -362,7 +363,7 @@ const PostDetailPage = () => {
                 <div className="prose max-w-none">
                   <div 
                     className="prose max-w-none text-gray-700 leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: displayPost.content }}
+                    dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(displayPost.content) }}
                   />
                 </div>
 
